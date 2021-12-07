@@ -17,7 +17,7 @@ type Message interface {
 Each new message type must implement the above interface by defining the `MessageType() string` function. It must also have a pointer to `baseMessage` as one of its attributes. `baseMessage` is shown here:
 ```go
 type baseMessage struct {
-	SenderFloor uint64
+	SenderFloor uint
 	ResponseMessageTypeExpected Message
 }
 ```
@@ -49,7 +49,7 @@ func (msg *<new message type name in camel case>Message) MessageType() string{
 It should also have a constructor
 
 ```go
-func New<new message type name in camel case>Message(SenderFloor uint64, someInt int, someString string) *<new message type name in camel case>Message{
+func New<new message type name in camel case>Message(SenderFloor uint, someInt int, someString string) *<new message type name in camel case>Message{
 	msg := &<new message type name in camel case>Message{
 		baseMessage: NewBaseMessage(SenderFloor),
 		//additional attributes
@@ -95,7 +95,7 @@ func (a *CustomAgent1) Run() {
 	
 	if a.Base.Exists() {
 		log.Printf("Custom agent %s in team 1 has floor: %d", a.ID(), a.Floor())
-		msg := *messages.NewAckMessage(uint64(a.Floor()), 3, true)
+		msg := *messages.NewAckMessage(uint(a.Floor()), 3, true)
 		log.Printf("Custom agent team 1 has floor: %d", a.Floor())
 		if a.Floor() < 9 {a.Base.SendMessage(1, msg)}
 		// //make message
