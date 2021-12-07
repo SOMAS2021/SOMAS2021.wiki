@@ -5,3 +5,5 @@ func (a *Base) TakeFood(amt uint64) bool
 It takes the argument `amt` which represents the amount of food that the agent wants to take. If the platform is on the same floor as the agent calling `TakeFood()` then `amt` food is removed from the platform the agent's hp is increased by the amount of food taken. If some food was taken from the platform the function returns `true`. If no food was taken `false` is returned.
 
 If an agent tries to take more food than is on the platform then they take all the food on the platform and that is added to their hp. 
+
+An agent can take as much food as they want.
