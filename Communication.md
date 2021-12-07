@@ -1,10 +1,12 @@
 # Messages
+
 Over the course of the project, support for many message types will be added. Each of these message types will implement the `Message` interface contained in the messages package.
 
 The messages package can be imported by:
 `import "github.com/SOMAS2021/SOMAS2021/pkg/infra/messages"`
 
 ## Basic Definition of a Message
+
 The messages interface is as follows:
 ```go
 //In the github.com/SOMAS2021/SOMAS2021/pkg/infra/messages/message.go file
@@ -22,6 +24,7 @@ type baseMessage struct {
 `baseMessage` has an attribute called `ResponseMessageTypeExpected`. This is used to tell the reciever what type of message the sender is expecting in response. This is useful when ...
 
 ## Defining Custom Message Types
+
 This section will describe how to define a new message type. To create a new message type you need to create a new file with the name `<new message type name in camel case>Message.go`. The file need to be included in the messages package by adding the following line to the top of the file.
 ```go
 package messages
@@ -59,11 +62,21 @@ func New<new message type name in camel case>Message(SenderFloor uint64, someInt
 ```
 
 # Sending Messages
+
+To send a message to another agent the `SendMessage` function must be used. It has the following signature.
 ```go
 func (sender *Base) SendMessage(direction int, msg messages.Message)
 ```
+It places a predefined `msg` into the inbox of the agent on the floor indicated by `direction`. `direction` indicates if the message is sent to all agents on the floor above (`direction = 1`) or below (`direction = -1`).
+If `direction` is set to a value other than 1 or -1 then the msg is not sent.
+**NB: Please only call this function once in an agents Run() function**
 
 # Receiving Messages
+
+Messages can be read from an agents inbox using the `RecieveMessage` function. It has the following signature:
 ```go
 func (a *Base) RecieveMessage() messages.Message
 ```
+The inbox of an agent is a FIFO queue and `RecieveMessage` removes the oldest message from the head of the inbox queue and returns it. 
+
+# Example Useage in Agent Run() Function
