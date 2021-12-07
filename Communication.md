@@ -60,7 +60,7 @@ func New<new message type name in camel case>Message(SenderFloor uint64, someInt
 }
 
 ```
-
+## Currently Defined Message Types
 # Sending Messages
 
 To send a message to another agent the `SendMessage` function must be used. It has the following signature.
