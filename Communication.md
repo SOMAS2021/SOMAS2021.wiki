@@ -17,7 +17,7 @@ type Message interface {
 Each new message type must implement the above interface by defining the `MessageType() string` function. It must also have a pointer to `baseMessage` as one of its attributes. `baseMessage` is shown here:
 ```go
 type baseMessage struct {
-	SenderFloor uint
+	senderFloor uint
 	responseType Message
 }
 ```
