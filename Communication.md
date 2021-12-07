@@ -18,10 +18,10 @@ Each new message type must implement the above interface by defining the `Messag
 ```go
 type baseMessage struct {
 	SenderFloor uint
-	ResponseType Message
+	responseType Message
 }
 ```
-`baseMessage` has an attribute called `ResponseType`. This is used to tell the receiver what type of message the sender is expecting in response. This is useful when ...
+`baseMessage` has an attribute called `responseType`. This is used to tell the receiver what type of message the sender is expecting in response. This can be accessed by a getter `ResponseType()`
 
 ## Defining Custom Message Types
 
