@@ -11,17 +11,17 @@ The messages interface is as follows:
 ```go
 //In the github.com/SOMAS2021/SOMAS2021/pkg/infra/messages/message.go file
 type Message interface {
-	GetMessageType() string 
+	MessageType() string 
 }
 ```
-Each new message type must implement the above interface by defining the `GetMessageType() string` function. It must also have a pointer to `baseMessage` as one of its attributes. `baseMessage` is shown here:
+Each new message type must implement the above interface by defining the `MessageType() string` function. It must also have a pointer to `baseMessage` as one of its attributes. `baseMessage` is shown here:
 ```go
 type baseMessage struct {
 	SenderFloor uint64
 	ResponseMessageTypeExpected Message
 }
 ```
-`baseMessage` has an attribute called `ResponseMessageTypeExpected`. This is used to tell the reciever what type of message the sender is expecting in response. This is useful when ...
+`baseMessage` has an attribute called `ResponseMessageTypeExpected`. This is used to tell the receiver what type of message the sender is expecting in response. This is useful when ...
 
 ## Defining Custom Message Types
 
@@ -39,9 +39,9 @@ type <new message type name in camel case>Message struct {
 
 }
 ```
-The new type must implement the `Message` interface and so must have the `GetMessageType()` function defined. 
+The new type must implement the `Message` interface and so must have the `MessageType()` function defined. 
 ```go
-func (msg *<new message type name in camel case>Message) GetMessageType() string{
+func (msg *<new message type name in camel case>Message) MessageType() string{
 	return "<new message type name in camel case>Message"
 }
 ```
@@ -82,11 +82,11 @@ func (a *<CustomAgent>) AddToInbox(msg messages.Message){
 
 # Receiving Messages
 
-Messages can be read from an agents inbox using the `RecieveMessage` function. It has the following signature:
+Messages can be read from an agents inbox using the `ReceiveMessage` function. It has the following signature:
 ```go
-func (a *Base) RecieveMessage() messages.Message
+func (a *Base) ReceiveMessage() messages.Message
 ```
-The inbox of an agent is a FIFO queue and `RecieveMessage` removes the oldest message from the head of the inbox queue and returns it. 
+The inbox of an agent is a FIFO queue and `ReceiveMessage` removes the oldest message from the head of the inbox queue and returns it. 
 
 # Example Useage in Agent Run() Function
 
@@ -99,9 +99,9 @@ func (a *CustomAgent1) Run() {
 		log.Printf("Custom agent team 1 has floor: %d", a.Floor())
 		if a.Floor() < 9 {a.Base.SendMessage(1, msg)}
 		// //make message
-		recieved_msg := a.RecieveMessage()
-		if recieved_msg != nil {
-			log.Printf("Custom agent team 1 has floor: %d, I got a msg from: %d", a.Floor(), recieved_msg.GetMessageType())
+		receivedMsg := a.ReceiveMessage()
+		if received_msg != nil {
+			log.Printf("Custom agent team 1 has floor: %d, I got a msg from: %d", a.Floor(), receivedMsg.MessageType())
 		}
 		a.TakeFood(1)
 		
