@@ -100,7 +100,7 @@ func (a *CustomAgent1) Run() {
 		if a.Floor() < 9 {a.Base.SendMessage(1, msg)}
 		// //make message
 		receivedMsg := a.ReceiveMessage()
-		if received_msg != nil {
+		if receivedMsg != nil {
 			log.Printf("Custom agent team 1 has floor: %d, I got a msg from: %d", a.Floor(), receivedMsg.MessageType())
 		}
 		a.TakeFood(1)
