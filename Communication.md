@@ -73,7 +73,7 @@ If `direction` is set to a value other than 1 or -1 then the msg is not sent.
 
 ## AddToInbox
 An unfortunate side effect of the structure of the message passing system is that the following function must be included in every agent package. This is required for each agent to be able to implement the `Agent` interface.
-The format of the function must be exactly as below with `<CustomAgent>` being replaces with the type of the agent being defined.
+The format of the function must be exactly as below with `<CustomAgent>` being replaced with the type of the agent being defined.
 ```go
 func (a *<CustomAgent>) AddToInbox(msg messages.Message){
 	a.Base.AddToInbox(msg)
