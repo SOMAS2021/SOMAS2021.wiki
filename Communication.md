@@ -71,12 +71,12 @@ It places a predefined `msg` into the inbox of the agent on the floor indicated 
 If `direction` is set to a value other than 1 or -1 then the msg is not sent.
 **NB: Please only call this function once in an agents Run() function**
 
-## AddToInbox
+## ID
 An unfortunate side effect of the structure of the message passing system is that the following function must be included in every agent package. This is required for each agent to be able to implement the `Agent` interface.
 The format of the function must be exactly as below with `<CustomAgent>` being replaced with the type of the agent being defined.
 ```go
-func (a *<CustomAgent>) AddToInbox(msg messages.Message){
-	a.Base.AddToInbox(msg)
+func (a *<CustomAgent>) ID() string {
+	return a.Base.ID()
 }
 ```
 
