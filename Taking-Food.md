@@ -1,6 +1,8 @@
+*******This was reimplemented and needs new docs************
+
 In order to take food from the platform, the following function must be called in an agents `Run()` function.
 ```go
-func (a *Base) TakeFood(amt float64) bool
+func (a *Base) TakeFood(amountOfFood float64) float64 
 ```
 It takes the argument `amt` which represents the percentage of the total original food that the agent wants to take. ----need to clarify this (WIP)
 
