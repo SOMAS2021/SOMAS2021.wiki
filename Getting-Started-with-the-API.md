@@ -2,4 +2,4 @@ Below is the documentation for how you can use the API to communicate and operat
 
 ## Running the simulation
 
-In the cmd/backend/ path you will find a file, ´main.go´
+In the cmd/backend/ path you will find a file, `main.go`
