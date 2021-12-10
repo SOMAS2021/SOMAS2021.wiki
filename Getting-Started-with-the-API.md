@@ -17,5 +17,5 @@ This runs the main.go file. To change parameters in the simulation enter this fi
 
 You should add your code for agent behaviour in the /pkg/teamX/agentX/agent.go files. Add any parameters to the existing `type CustomAgentX struct` and modify the `Run()` function as you please. Please do not change the names of the core functions (`New()`, `Run()` or the struct). Feel free to add instantiations for the parameters you add in the `New()` function.
 
-For a list of agent information available through function calls see the subheading #Agent - Functions.
+For a list of agent information available through function calls see the subheading **Agent - Functions**
 
