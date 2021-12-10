@@ -1,1 +1,36 @@
-## Test
+# Existing Core Functions
+
+## Health Points:
+The custom agent, can call `.HP()` to find its current health.
+Example -
+```
+func (a *CustomAgent1) Run() {
+	a.HP()
+}
+```
+## Current Floor:
+The custom agent, can call `.Floor()` to find its current floor.
+Example -
+```
+func (a *CustomAgent1) Run() {
+	a.Floor()
+}
+```
+## Universally Unique Identifiers:
+The custom agent, can call `.ID()` to find its UUID.
+Example -
+```
+func (a *CustomAgent1) Run() {
+	a.ID()
+}
+```
+## Taking Food:
+The custom agent, can call `.TakeFood(amountOfFood float64)` to request food. The input type must be of type `float64`, and the function will return the amount of food taken. This could be 0 if there is no food left, or the platform is not on the agent floor. The returned number could also be less than the amount requested if there is not that amount of food available on the platform.
+Example -
+```
+func (a *CustomAgent1) Run() {
+	a.TakeFood()
+}
+```
+## Messages:
+See the **Messages** sub heading.
