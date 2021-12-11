@@ -1,3 +1,9 @@
 ###  Welcome to the SOMAS2021 wiki!
 
 We'll be posting documentation that you can search through to use the functions in the tower. Use the search bar and also the navigation bar on the right to go to the relevant docs!
+
+- [Agent Functions](https://github.com/SOMAS2021/SOMAS2021/wiki/Agent----Functions)
+- [Communication](https://github.com/SOMAS2021/SOMAS2021/wiki/Communication)
+- [Getting Started with the API](https://github.com/SOMAS2021/SOMAS2021/wiki/Getting-Started-with-the-API)
+- [Logging](https://github.com/SOMAS2021/SOMAS2021/wiki/Logging)
+- [Taking Food](https://github.com/SOMAS2021/SOMAS2021/wiki/Taking-Food)
