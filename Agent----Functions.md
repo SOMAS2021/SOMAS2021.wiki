@@ -33,4 +33,4 @@ func (a *CustomAgent1) Run() {
 }
 ```
 ## Messages:
-See the **Messages** sub heading.
+See the [Communication](https://github.com/SOMAS2021/SOMAS2021/wiki/Communication) page.
