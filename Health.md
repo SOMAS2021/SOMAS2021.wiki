@@ -58,5 +58,10 @@ set to `foodReqCToW := 2.0` in `main.go`. This amount of food brings the agents 
 
 
 ## updateHP
+This function takes the argument `foodTaken`, in addition to the current agent health state parameters "HP level" and the exact "hp" to compute **the amount of gained HP**. The basic idea of this function is to describe diminishing returns. Its implementation is based on the step answer of a 1st order system:
+
+![f1]
+
+[f1]: http://chart.apis.google.com/chart?cht=tx&chl=newHP=currentHP + \text{levelWidth}*(1-e^{foodTaken/ \tau})
 
 ## hpDecay
