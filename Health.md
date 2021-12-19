@@ -60,11 +60,11 @@ set to `foodReqCToW := 2.0` in `main.go`. This amount of food brings the agents 
 ## updateHP
 This function takes the argument `foodTaken`, in addition to the current agent health state parameters "HP level" and the exact "hp" to compute **the amount of gained HP**. The basic idea of this function is to describe diminishing returns. Its implementation is based on the step answer of a 1st order system:
 
-> <img src="https://render.githubusercontent.com/render/math?math=\text{newHP} = \text{currentLevel} + \text{levelWidth}\cdot(1-e^{-\text{foodTaken}/ \tau})">
+> <img src="https://render.githubusercontent.com/render/math?math=\text{newHP} = \text{currentLevel} %2B\text{levelWidth}\cdot(1-e^{-\text{foodTaken}/ \tau})">
 
 The above function goes through the point `currentLevel` (for example `HealthyLevel`) for `foodTaken=0`, and saturates towards `newHP`--> `currentLevel+levelWidth`. This would be correct if all days would start exactly at the `currentLevel`. As a day can start within the range `levelWidth` (see `hpDecay`for details), we have to shift the curve to the left so that `currentHP` is now the value of our function for `foodTaken=0`:
 
-> <img src="https://render.githubusercontent.com/render/math?math=\text{newHP} = \text{currentLevel} + \text{levelWidth}\cdot(1-e^{\frac{-(\text{foodTaken}%2B\text{shift})}{\tau}})">
+> <img src="https://render.githubusercontent.com/render/math?math=\text{newHP} = \text{currentLevel}%2B \text{levelWidth}\cdot(1-e^{\frac{-(\text{foodTaken}%2B\text{shift})}{\tau}})">
 
 where `shift` is equal to 
 
