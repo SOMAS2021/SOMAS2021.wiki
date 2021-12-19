@@ -5,7 +5,11 @@ In this chapter, we discuss the health model we implemented, in particular the t
 
 ## Health Model
 ### HP Levels
-There exist two scales to measure the health of the agents: a HP integer value between 0 and 100, and 4 discrete HP levels. These HP levels are called critical, weak, healthy and strong. These 4 levels describe a range of HP values. The parameters that describe the HP levels are listed in a struct called `healthInfo` (in `pkg/utils/globalTypes/health/health.go`). The exact positions of the four HP levels in the HP spectrum are chosen at the beginning of the simulation (in `cmd\backend/main.go`). These positions are described by:
+There exist two scales to measure the health of the agents: a HP integer value between 0 and 100, and 4 discrete HP levels. These HP levels are called critical, weak, healthy and strong: 
+
+![HPlevels](https://github.com/SOMAS2021/SOMAS2021/blob/main/Docs/wiki_images/health_categories.jpg)
+
+These 4 levels describe a range of HP values. The parameters that describe the HP levels are listed in a struct called `healthInfo` (in `pkg/utils/globalTypes/health/health.go`). The exact positions of the four HP levels in the HP spectrum are chosen at the beginning of the simulation (in `cmd\backend/main.go`). These positions are described by:
 ```
 StrongLevel    int 
 HealthyLevel   int
@@ -60,9 +64,15 @@ set to `foodReqCToW := 2.0` in `main.go`. This amount of food brings the agents 
 ## updateHP
 This function takes the argument `foodTaken`, in addition to the current agent health state parameters "HP level" and the exact "hp" to compute **the amount of gained HP**. The basic idea of this function is to describe diminishing returns. Its implementation is based on the step answer of a 1st order system:
 
+![1st_order_system](https://github.com/SOMAS2021/SOMAS2021/blob/main/Docs/wiki_images/updateHP_base_shape.png)
+
+With equation:
+
 > <img src="https://render.githubusercontent.com/render/math?math=\text{newHP} = \text{currentLevel} %2B\text{levelWidth}\cdot(1-e^{-\text{foodTaken}/ \tau})">
 
 The above function goes through the point `currentLevel` (for example `HealthyLevel`) for `foodTaken=0`, and saturates towards `newHP`--> `currentLevel+levelWidth`. This would be correct if all days would start exactly at the `currentLevel`. As a day can start within the range `levelWidth` (see `hpDecay`for details), we have to shift the curve to the left so that `currentHP` is now the value of our function for `foodTaken=0`:
+
+![1st_order_system_shifted](https://github.com/SOMAS2021/SOMAS2021/blob/main/Docs/wiki_images/updateHP_multiple_curves.png)
 
 > <img src="https://render.githubusercontent.com/render/math?math=\text{newHP} = \text{currentLevel}%2B \text{levelWidth}\cdot(1-e^{\frac{-(\text{foodTaken}%2B\text{shift})}{\tau}})">
 
