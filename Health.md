@@ -64,7 +64,7 @@ This function takes the argument `foodTaken`, in addition to the current agent h
 
 The above function goes through the point `currentLevel` (for example `HealthyLevel`) for `foodTaken=0`, and saturates towards `newHP`--> `currentLevel+levelWidth`. This would be correct if all days would start exactly at the `currentLevel`. As a day can start within the range `levelWidth` (see `hpDecay`for details), we have to shift the curve to the left so that `currentHP` is now the value of our function for `foodTaken=0`:
 
-> <img src="https://render.githubusercontent.com/render/math?math=\text{newHP} = \text{currentLevel} + \text{levelWidth}\cdot(1-e^{-(\text{foodTaken} + \text{shift})/ \tau})">
+> <img src="https://render.githubusercontent.com/render/math?math=\text{newHP} = \text{currentLevel} + \text{levelWidth}\cdot(1-e^{\frac{-(\text{foodTaken}\text{+}\text{shift})}{\tau}})">
 
 where `shift` is equal to 
 
