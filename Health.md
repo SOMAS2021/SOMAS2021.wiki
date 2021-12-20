@@ -80,4 +80,15 @@ where `shift` is equal to
 
 > <img src="https://render.githubusercontent.com/render/math?math=\text{shift} = -\tau\ln(1-\frac{\text{currentHP}-\text{currentLevel}}{\text{levelWidth}})">
 
+We can insert this last expression for `shift` in the function above to get our final result:
+
+> <img src="https://render.githubusercontent.com/render/math?math=\text{newHP} = \text{currentLevel} %2B \text{levelWidth} - e^{\text{foodTaken} / \tau}\cdot (\text{leveWidth}-\text{currentHP}%2B\text{currentLevel})">
+
+### Detailed Derivation
+We give here a detailed derivation of the equations mentioned above.
+
+![derivation_part_1](https://github.com/SOMAS2021/SOMAS2021/blob/main/Docs/wiki_images/updateHP_derivation_part_1.PNG)
+
+![derivation_part_2](https://github.com/SOMAS2021/SOMAS2021/blob/main/Docs/wiki_images/updateHP_derivation_part_2.PNG)
+
 ## hpDecay
