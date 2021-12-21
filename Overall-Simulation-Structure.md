@@ -1,1 +1,60 @@
-# TO BE ADDED HEHE
+# Overview
+
+This API Document gives an insight into the structure of this simulation.
+
+Within this simulation, there are three notable components - the simulation, the tower, and the agents (separated into Base Agents and Custom Agents). These are explained in further detail below.
+
+Within the API, these component are structured as follows;
+
+The `simulation` package overarches the other objects, holding the state of the Tower, Base Agents and their corresponding Custom Agents. It is responsible for creating the objects (receiving parameters from the `main.go` file), and calling the run functions.
+
+Both the `tower` and the `baseAgent` structs are collected in a package called `infra`. This holds the core tower functions (including the `Tick()` function) and the base agent functions (including the `Run()` and `IsDead()` functions), that allow the simulation and custom agents to access relevant information. These two structs are within the same package to allow visibility of private variables that are not to be shared with the entire simulation, in particular custom agents.
+
+The 
+
+
+GlobalTypes is used in order to keep certain variables the same throughout the whole simulation, structures that need this information can hold the relevant structs as pointers which allows for global coherency. 
+
+
+# Resources (specific examples)
+
+## Simulation 
+Below are some notes on each of the files within the Simulation package:
+
+simulation.go: Creates a new simulation environment and initialises the simulation. Calls the simulation loop and counts the number of agents in the simulation. 
+simIteration.go: Sets the world and then executes these functions in the following order: 
+    `SimulationLoop`: logs, replaces agents, calls the agents run functions simultaneously, calls the Tower tick function and increments the current tick by 1. 
+
+    `towerTick`: calls the Tick function in the World Global type.
+
+    `AgentsRun`: runs each agent run function if the agent is alive, else deletes the agent. 
+simAgent.go: Generates the initial number of agents.    
+    `CreateNewAgent`: creates a base agent and a custom agent for every team. 
+
+## Towers 
+## Agents
+### Base Agents
+### Custom Agents
+## Global Types
+
+`DayInfo`: structure which holds the value of ticks that the platform stays on each floor, number of ticks per day, number of simulation days, days and ticks between agents reshuffling, the total ticks that the simulation is run and the current tick.
+
+```
+type DayInfo struct {
+	TicksPerFloor     int
+	TicksPerDay       int
+	SimulationDays    int
+	DaysPerReshuffle  int
+	TicksPerReshuffle int
+	TotalTicks        int
+	CurrTick          int
+}
+```
+
+
+To set a new object of type DayInfo, one needs to call NewDayInfo with parameters, the ticks the platform stays on each floor, the ticks per day, the simulation days and the days between agents reshuffling.
+
+```
+func NewDayInfo(TicksPerFloor, TicksPerDay, SimulationDays, DaysPerReshuffle int) *DayInfo
+```
+
