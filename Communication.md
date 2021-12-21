@@ -93,20 +93,24 @@ The inbox of an agent is a FIFO queue and `ReceiveMessage` removes the oldest me
 ```go
 func (a *CustomAgent1) Run() {
 	
-	if a.Base.Exists() {
-		log.Printf("Custom agent %s in team 1 has floor: %d", a.ID(), a.Floor())
-		msg := *messages.NewAckMessage(uint(a.Floor()), 3, true)
-		log.Printf("Custom agent team 1 has floor: %d", a.Floor())
-		if a.Floor() < 9 {a.Base.SendMessage(1, msg)}
-		// //make message
-		receivedMsg := a.ReceiveMessage()
-		if receivedMsg != nil {
-			log.Printf("Custom agent team 1 has floor: %d, I got a msg from: %d", a.Floor(), receivedMsg.MessageType())
-		}
-		a.TakeFood(1)
-		
+	a.Log("Reporting agent state", infra.Fields{"health": a.HP(), "floor": a.Floor()})
+
+	receivedMsg := a.Base.ReceiveMessage()
+	if receivedMsg != nil {
+		a.Log("I sent a message", infra.Fields{"message": receivedMsg.MessageType()})
 	} else {
-		log.Printf("Agent %s No longer exists", a.ID())
+		a.Log("I got nothing")
 	}
+
+	if (a.myNumber)%2 == 0 {
+		msg := *messages.NewAckMessage(int(a.Floor()), true)
+		a.SendMessage(1, msg)
+		a.Log("I sent a message", infra.Fields{"message": msg.MessageType()})
+	} else {
+		msg := *messages.NewBaseMessage(int(a.Floor()))
+		a.SendMessage(1, msg)
+	}
+	a.Log("My agent is doing something", infra.Fields{"thing": "potatoe", "another_thing": "another potatoe"})
+	a.TakeFood(10)
 }
 ```
