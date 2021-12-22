@@ -40,6 +40,24 @@ type Agent interface {
 }
 ```
 ### Base Agents
+Base Agents exist in the `infra` package (`infra/baseagent.go`) and contain the core information of an agent in the simulation. Examples of this include the `hp`, `id`, its `floor` etc. These are private variables as to restrict direct access by custom agents, preventing manipulation of agent information during the simulation.
+
+```
+type Base struct {
+	id          string
+	hp          int
+	floor       int
+	agentType   int
+	inbox       *list.List
+	tower       *Tower
+	mx          sync.RWMutex
+	logger      log.Entry
+	hasEaten    bool
+	daysInState int
+}
+```
+Custom agents can access relevant information through 'getter' functions, for example:
+```
 ### Custom Agents
 ## Global Types
 
