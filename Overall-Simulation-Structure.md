@@ -4,14 +4,13 @@ This API Document gives an insight into the structure of this simulation.
 
 Within this simulation, there are three notable components - the simulation, the tower, and the agents (separated into Base Agents and Custom Agents). These are explained in further detail below.
 
-Within the API, these component are structured as follows;
+Within the API, these components are structured as follows;
 
-The `simulation` package overarches the other objects, holding the state of the Tower, Base Agents and their corresponding Custom Agents. It is responsible for creating the objects (receiving parameters from the `main.go` file), and calling the run functions.
+The `simulation` package overarches the other objects, holding the state of the Tower, Base Agents and their corresponding Custom Agents. It is responsible for creating the objects (receiving parameters from the `main.go` file), and calling the run functions of the Tower and Agents.
 
-Both the `tower` and the `baseAgent` structs are collected in a package called `infra`. This holds the core tower functions (including the `Tick()` function) and the base agent functions (including the `Run()` and `IsDead()` functions), that allow the simulation and custom agents to access relevant information. These two structs are within the same package to allow visibility of private variables that are not to be shared with the entire simulation, in particular custom agents.
+Both the `tower` and the `baseAgent` structs are collected in a package called `infra`. This holds the core tower functions (including the `Tick()` function) and the base agent functions (including the `Run()` and `IsDead()` functions), that allow the simulation and custom agents to access relevant information. These two structs are within the same package to allow visibility of private variables that are not to be shared with the entire simulation, in particular with custom agents.
 
-The 
-
+The custom agents, implemented by agent teams, are found in `pkg/agents` folder. These are instantiated by simulation (see `simAgent.go`) and are held in a map structure in the `SimEnv` struct.
 
 GlobalTypes is used in order to keep certain variables the same throughout the whole simulation, structures that need this information can hold the relevant structs as pointers which allows for global coherency. 
 
@@ -33,6 +32,13 @@ simAgent.go: Generates the initial number of agents.
 
 ## Towers 
 ## Agents
+To allow for different variations of Agents, an interface is used to define the core functions of an Agent - on top of which unique agents can be implemented. With this definition all custom agents, and base agents can be classified as agents. This can be found in `globalTypes/agent`:
+```
+type Agent interface {
+	Run()
+	IsAlive() bool
+}
+```
 ### Base Agents
 ### Custom Agents
 ## Global Types
