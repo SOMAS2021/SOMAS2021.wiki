@@ -63,6 +63,7 @@ func (a *Base) HP() int {
 }
 ```
 ### Custom Agents
+To be classified as an agent type, the custom agents contain two core functions `func (a *CustomAgentRandom) Run()` and the `IsDead()` function (located in its Base Agent). The remainder of the parameters, the struct definition and computation is up to agent teams and will vary on a case to case basis.
 ## Global Types
 
 `DayInfo`: structure which holds the value of ticks that the platform stays on each floor, number of ticks per day, number of simulation days, days and ticks between agents reshuffling, the total ticks that the simulation is run and the current tick.
