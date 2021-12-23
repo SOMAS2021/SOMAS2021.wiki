@@ -26,7 +26,7 @@ type HealthInfo struct {
 These parameters are initialized when starting the simulation in `main.go`. Further details on the exact meaning and use of the `HealthInfo` variables are given in the next sections.
 
 ### Important Modeling Aspects
-Before going in details into the two main functions `updateHP` and `hpDecay`, we give some important information about the basic structure of our model.
+Before giving details into the two main functions `updateHP` and `hpDecay`, we give some important information about the basic structure of our model.
 
 At the end of every day, the agents are assigned an HP value based on the food the ate and their cost of living. This final HP value is an integer and can have a maximal value of `MaxHP`, and a minimal value of `HPCritical`. 
 As its name suggests `HPCritical`, is critical HP value for the agents: they can only survive a number of `MaxDayCritical` at this level, but could fortunately for them upgrade their condition by going to the so called "weak level". This level is defined as the HP value `WeakLevel` and every HP values below are described as "critical state". This upgrade happens if the agents are able to increase their HP of `HPReqCToW` (standing for "HP Required to go from Critical To Weak"). The way agents can increase their HP by eating is expressed by the function `updateHP`
