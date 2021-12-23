@@ -66,7 +66,20 @@ At the end of each day, the HP value of the agents will be reduced by the cost o
 > <img src="https://render.githubusercontent.com/render/math?math=\text{newHP} = \text{currentHP}-\left[10 %2B (\text{currentHP-WeakLevel})\cdot 0.25\right]">
 
 To ensure that the HP value at the end of day is bounded by `MaxHP`, we slightly modify the above expression to compute:
-> <img src="https://render.githubusercontent.com/render/math?math=\text{newHP} =\max\left\{\text{MaxHP} \text{currentHP}-\left[10 %2B (\text{currentHP-WeakLevel})\cdot 0.25\right]\right\}">
+> <img src="https://render.githubusercontent.com/render/math?math=\text{newHP} =\max\left\{\text{MaxHP}, \text{currentHP}-\left[10 %2B (\text{currentHP-WeakLevel})\cdot 0.25\right]\right\}">
 
 ### Special Case: Critical State
+Again, the agents in the critical states are treated differently. If, at the end of the day, they achieve to gain `HPReqCToW` HP, meaning if their HP after eating is
+
+> <img src="https://render.githubusercontent.com/render/math?math=\text{currentHP} \geq \text{HPCritical}%2B\text{HPReqCToW}">
+
+they will be upgraded to the `WeakLevel`:
+
+> <img src="https://render.githubusercontent.com/render/math?math=\text{newHP} = \text{WeakLevel}">
+
+On the other hand, if they do not fulfill the above condition, They will be kept in the critical state by setting their HP to
+
+> <img src="https://render.githubusercontent.com/render/math?math=\text{newHP} = \text{HPCritical}">
+
+and a counter named `daysAtCritical` will be increased by one. The value of `daysAtCritical` is stored in the `baseagent` structed name `Base`. Note that the counter is reset to 0 when the agent exit the critical state.
 
