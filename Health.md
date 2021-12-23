@@ -45,7 +45,7 @@ where the two parameters `width` and `tau` are contained in the `HealthInfo` str
 
 is denoted by `hpChange` in `updateHP`.
 
-![1st_order_system](https://github.com/SOMAS2021/SOMAS2021/blob/main/docs/wiki_images/updateHP_base_shape.png)
+![1st_order_system](https://github.com/SOMAS2021/SOMAS2021/blob/main/docs/wiki_images/hpChange.png)
 
 Note that it is possible for an agent to get an HP value that is larger than `maxHP` with this function. However, the obtained HP value will be reduced by the cost of living using `hpDecay` (see below). After this operation, the final HP value will be bounded by `maxHP`.
 
