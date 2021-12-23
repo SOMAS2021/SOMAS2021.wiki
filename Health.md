@@ -23,7 +23,7 @@ type HealthInfo struct {
 	MaxDayCritical int
 }
 ```
-These parameters are initialized when starting the simulation in `main.go`. Further details on the exact meaning and use of the `HealthInfo` variables are given in the above sections.
+These parameters are initialized when starting the simulation in `main.go`. Further details on the exact meaning and use of the `HealthInfo` variables are given in the next sections.
 
 ### Important Modeling Aspects
 Before going in details into the two main functions `updateHP` and `hpDecay`, we give some important information about the basic structure of our model.
