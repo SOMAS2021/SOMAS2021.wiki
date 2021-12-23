@@ -3,16 +3,7 @@ The health, or HP, of the agents is controlled by two main functions: `updateHP`
 
 In this chapter, we discuss the health model we implemented, in particular the two functions `updateHP` and `hpDecay`.
 
-## Health Model
-### HP Levels
-No discrete Levels anymore
-
-### Critical Level Case
-The critical level is a special case. In this level, the agents stays constantly at HP=1 if they don't eat, but can only stay a maximum number of days at this level:
-```
-MaxDayCritical int
-```
-This number of days is set to `maxDayCritical := 3`for now.
+## Health Information Struct
 
 
 ## updateHP
