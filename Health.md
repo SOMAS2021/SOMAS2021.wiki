@@ -4,7 +4,7 @@ The health, or HP, of the agents is controlled by two main functions: `updateHP`
 In this chapter, we discuss the health model we implemented, in particular the two functions `updateHP` and `hpDecay`.
 
 ## General Information
-### Health Info Struct
+### HealthInfo Struct
 The parameters describing our health model are given in a struct called `HealthInfo` (in `pkg/utils/health/health.go`):
 ```
 type HealthInfo struct {
