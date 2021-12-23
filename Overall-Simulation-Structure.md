@@ -56,7 +56,11 @@ type Base struct {
 	daysInState int
 }
 ```
-Custom agents can access relevant information through 'getter' functions, for example:
+Custom agents can access relevant information through 'getter' functions which simply return the variable (preventing manipulation), for example:
+```
+func (a *Base) HP() int {
+	return a.hp
+}
 ```
 ### Custom Agents
 ## Global Types
