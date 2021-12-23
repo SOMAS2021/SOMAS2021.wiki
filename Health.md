@@ -38,7 +38,7 @@ This function takes the argument `foodTaken`, in addition to the current agents 
 
 > <img src="https://render.githubusercontent.com/render/math?math=\text{newHP} = \text{currentHP} %2B\text{width}\cdot(1-e^{-\text{foodTaken}/ \tau})">
 
-where the two parameters `width` and `tau` are contained in the `HealthInfo` struct, and are initialized with values in `main.go`.
+where the two parameters `width` and `tau` are contained in the `HealthInfo` struct, and are initialized with values in `main.go`. The expression
 
 > <img src="https://render.githubusercontent.com/render/math?math=\text{width}\cdot(1-e^{-\text{foodTaken}/ \tau})">
 
@@ -50,8 +50,12 @@ Note that it is possible for an agent to get an HP value that is larger than `ma
 
 In addition to this, the function `updateHP` also give special treatment to agents in the critical state `a.hp < a.tower.healthInfo.WeakLevel`. For these agents, the HP update rule is the following:
 
-> <img src="https://render.githubusercontent.com/render/math?math=\text{newHP} = \min\{\text{HPCritical+HPReqCToW}, \text{currentHP} %2B\text{width}\cdot(1-e^{-\text{foodTaken}/ \tau})\}">
+> <img src="https://render.githubusercontent.com/render/math?math=\text{newHP} = \min\{\text{HPCritical}%2B\text{HPReqCToW}, \text{currentHP} %2B\text{width}\cdot(1-e^{-\text{foodTaken}/ \tau})\}">
 
+The HP of these agents is therefore in the range
+
+> <img src="https://render.githubusercontent.com/render/math?math=[\text{currentHP},\text{HPCritical}%2B\text{HPReqCToW}]">
 
 
 ## hpDecay
+
