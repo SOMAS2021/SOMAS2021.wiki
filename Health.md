@@ -81,5 +81,7 @@ On the other hand, if they do not fulfill the above condition, They will be kept
 
 > <img src="https://render.githubusercontent.com/render/math?math=\text{newHP} = \text{HPCritical}">
 
-and a counter named `daysAtCritical` will be increased by one. The value of `daysAtCritical` is stored in the `baseagent` structed name `Base`. Note that the counter is reset to 0 when the agent exit the critical state.
+and a counter named `daysAtCritical` will be increased by one. The value of `daysAtCritical` is stored in the `baseagent` structed name `Base`. 
+
+If `daysAtCritical>=MaxDayCritical`, the agents die and are replaced. Note that the counter is reset to 0 if the agent exit the critical state.
 
