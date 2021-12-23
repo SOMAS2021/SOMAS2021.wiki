@@ -97,7 +97,7 @@ func (a *CustomAgent1) Run() {
 
 	receivedMsg := a.Base.ReceiveMessage()
 	if receivedMsg != nil {
-		a.Log("I sent a message", infra.Fields{"message": receivedMsg.MessageType()})
+		a.Log("I got a message", infra.Fields{"message": receivedMsg.MessageType()})
 	} else {
 		a.Log("I got nothing")
 	}
