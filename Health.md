@@ -29,10 +29,11 @@ These parameters are initialized when starting the simulation in `main.go`. Furt
 Before going in details into the two main functions `updateHP` and `hpDecay`, we give some important information about the basic structure of our model.
 
 At the end of every day, the agents are assigned an HP value based on the food the ate and their cost of living. This final HP value is an integer and can have a maximal value of `MaxHP`, and a minimal value of `HPCritical`. 
-As its name suggests `HPCritical`, is critical HP value for the agents: they can only survive a number of `MaxDayCritical` at this level, but could fortunately for them upgrade their condition by going to the so called "weak level". This level is defined as the HP value `WeakLevel` and every HP values below are described as "critical state". This upgrade happens if the agents are able to increase their HP of `HPReqCToW` (standing for "_HP Req_uired to go from _C_ritical _To_ `W`eak"). The way agents can increase their HP by eating is expressed by the function `updateHP`
+As its name suggests `HPCritical`, is critical HP value for the agents: they can only survive a number of `MaxDayCritical` at this level, but could fortunately for them upgrade their condition by going to the so called "weak level". This level is defined as the HP value `WeakLevel` and every HP values below are described as "critical state". This upgrade happens if the agents are able to increase their HP of `HPReqCToW` (standing for "HP Required to go from Critical To Weak"). The way agents can increase their HP by eating is expressed by the function `updateHP`
 
 
 ## updateHP
+### General Case
 
 This function takes the argument `foodTaken`, in addition to the current agents HP value, and returns the hp value of the agents after eating. `updateHP` models diminishing returns when eating more and more food. Mathematically, this is expressed by the step response of a 1st order system:
 
@@ -48,6 +49,7 @@ is denoted by `hpChange` in `updateHP`.
 
 Note that it is possible for an agent to get an HP value that is larger than `maxHP` with this function. However, the obtained HP value will be reduced by the cost of living using `hpDecay` (see below). After this operation, the final HP value will be bounded by `maxHP`.
 
+### Special Case: Critical State
 In addition to this, the function `updateHP` also give special treatment to agents in the critical state `a.hp < a.tower.healthInfo.WeakLevel`. For these agents, the HP update rule is the following:
 
 > <img src="https://render.githubusercontent.com/render/math?math=\text{newHP} = \min\{\text{HPCritical}%2B\text{HPReqCToW}, \text{currentHP} %2B\text{width}\cdot(1-e^{-\text{foodTaken}/ \tau})\}">
@@ -58,4 +60,13 @@ The HP of these agents is therefore in the range
 
 
 ## hpDecay
+### General Case
+At the end of each day, the HP value of the agents will be reduced by the cost of living. This cost of living is larger for an agent with larger HP value than for an agent with lower HP value. The exact relation between HP value, cost of living and HP value at the end of the day is given by the following linear relation:
+
+> <img src="https://render.githubusercontent.com/render/math?math=\text{newHP} = \text{currentHP}-(10 %2B (\text{currentHP-WeakLevel})\cdot \frac{1}{4})">
+
+To ensure that the HP value at the end of day is bounded by `MaxHP`, we slightly modify the above expression to compute:
+> <img src="https://render.githubusercontent.com/render/math?math=\text{newHP} =\max{\text{MaxHP} \text{currentHP}-(10 %2B (\text{currentHP-WeakLevel})\cdot \frac{1}{4})\}">
+
+### Special Case: Critical State
 
