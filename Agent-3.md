@@ -36,4 +36,63 @@ Agent 3 will act differently depending on three different variables that define 
 
 For the purpose of this agent, we will define personality as the individual differences in characteristic patterns of thinking, feeling, and behaving, as defined by the American Psychology Association. The traits that define an agent's personality are mutable, making our agent adapt its personality depending on the circumstances. 
 
+# Agent generation
 
+```
+func New(baseAgent *infra.Base) (agent.Agent, error) {
+	return &CustomAgent3{
+		Base: baseAgent,
+		vars: team3Variables{
+			stubbornness: rand.Intn(75), 
+			morality:     rand.Intn(100),
+			mood:         rand.Intn(100),
+		},
+		knowledge: team3Knowledge{
+			floors:     []int{},
+			lastHP:     100,
+			friends:    []string{},
+			friendship: []float64{},
+			floorBelow: "",
+			floorAbove: "",
+		},
+		decisions: team3Decisions{
+			foodToEat:   -1,
+			foodToLeave: -1,
+		},
+	}, nil
+}
+```
+
+# Agent strategy
+
+```
+func (a *CustomAgent3) Run() {
+	//Update agent variables at the beginning of day (when HP has been reduced)
+	if a.HP() < a.knowledge.lastHP { //will adapt to new HP function soon
+		changeNewDay(a)
+	}
+
+	//Update agent variables at the beginning of reshuffle (when floor has changed)
+	if len(a.knowledge.floors) == 0 || a.knowledge.floors[len(a.knowledge.floors)-1] != a.Floor() {
+		changeNewFloor(a)
+	}
+
+	//Update variables right after eating
+	if a.HP() > a.knowledge.lastHP { //will adapt to new HP function soon
+		a.knowledge.lastHP = a.HP()
+		a.decisions.foodToEat = -1
+		a.decisions.foodToLeave = -1
+	}
+
+	//receive and acknowledge Message
+
+	//send a message in response
+
+        //try to eat
+	a.TakeFood(float64(takeFoodCalculation(a)))
+
+	//send Message (maybe)
+
+}
+
+```
