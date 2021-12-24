@@ -6,5 +6,6 @@ We'll be posting documentation that you can search through to use the functions 
 - [Agent Functions](https://github.com/SOMAS2021/SOMAS2021/wiki/Agent----Functions)
 - [Communication](https://github.com/SOMAS2021/SOMAS2021/wiki/Communication)
 - [Getting Started with the API](https://github.com/SOMAS2021/SOMAS2021/wiki/Getting-Started-with-the-API)
+- [Health](https://github.com/SOMAS2021/SOMAS2021/wiki/Health)
 - [Logging](https://github.com/SOMAS2021/SOMAS2021/wiki/Logging)
 - [Taking Food](https://github.com/SOMAS2021/SOMAS2021/wiki/Taking-Food)
