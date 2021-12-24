@@ -64,6 +64,8 @@ func New(baseAgent *infra.Base) (agent.Agent, error) {
 ```
 
 # Agent strategy
+<p>As far as our agent strategy goes, we have created an agent that adapts to the circumstances. Every day, depending on their hunger (HP), their morality and mood will change in `changeNewDay(agent a)`. If that day there has been a reshuffling, the mood will also change depending on the new floor number we are in as well as restarting some knowledge variables like who their neighbors are. Every tick we try to eat and calculate how much the agent would like to eat with the takeFoodCalculation function. If it manages to eat, decisions are reset. 
+
 
 ```
 func (a *CustomAgent3) Run() {
@@ -77,19 +79,19 @@ func (a *CustomAgent3) Run() {
 		changeNewFloor(a)
 	}
 
-	//Update variables right after eating
-	if a.HP() > a.knowledge.lastHP { //will adapt to new HP function soon
-		a.knowledge.lastHP = a.HP()
-		a.decisions.foodToEat = -1
-		a.decisions.foodToLeave = -1
-	}
-
 	//receive and acknowledge Message
 
 	//send a message in response
 
         //try to eat
 	a.TakeFood(float64(takeFoodCalculation(a)))
+
+	//Update variables right after eating
+	if a.HP() > a.knowledge.lastHP { //will adapt to new HP function soon
+		a.knowledge.lastHP = a.HP()
+		a.decisions.foodToEat = -1
+		a.decisions.foodToLeave = -1
+	}
 
 	//send Message (maybe)
 
