@@ -2,7 +2,7 @@ Below is the documentation for how you can use the API to communicate and operat
 
 ## Running the simulation
 
-In the command line to run the simulation either enter. `make run` or navigate to cmd/backend/ (`cd cmd/backend/`) and enter go run main.go.
+In the command line to run the simulation either enter. `make run` or navigate to cmd/backend/ (`cd cmd/backend/`) and enter `go run main.go`.
 
 This runs the main.go file. To change parameters in the simulation enter this file and change the following:
 
