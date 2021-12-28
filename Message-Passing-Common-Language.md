@@ -23,7 +23,9 @@ Notes:
 The `Agent` interface has been moved from `globalTypes` package to `infra`, this was to avoid circular dependencies between the messages and agents.
 `BaseMessage` on its own is no longer a valid message type to transmit across agents (it does not have a defined `MessageType`, for teams that implemented `BaseMessage` transmissions I edited them to defined message types. Team 3 and Team 6 were affected)
 `Agent` interface now implements `Handle` functions for each of the message types. 
+
 **All future message types will need their own handler in the Agent interface and all custom agents will need to implement something (even an empty handler) for the new message type.**
+
 Visitor-pattern was used as opposed to a master switch-case statement for readability, scalability, and safety (this ensures that no agent would ever receive a message they can not parse).
 
 ### API
