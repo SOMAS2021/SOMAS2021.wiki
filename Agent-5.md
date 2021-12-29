@@ -1,12 +1,15 @@
-# Custom agent Parameters
-* lastMeal – float64 – Stores the amount of food taken when last eating
-* daysSinceLastMeal – int – Stores a count of how many days since the agent last ate
-* Selfishness – float64 – This is a parameter corresponding to how selfish the agent will act at the next TakeFood. How much will it prioritise its own utility over the total to> wer utility. This is varied by the social 
-* Memory – map[string]Memory{} – This is maps an agent id of other agents to parameters ‘favour’, ‘trust’ and ‘daysSinceLastSeen’. This is our social network of other agents.
-* currentAim – int – Stores a value corresponding to the current aim of the agent
-* satisfaction – int – Parameter to determine current satisfaction of our agent
-* daysAlive – int – Stores the amount of days that the agent has been alive in the tower
-* attemptToEat – bool – Variable that is used to determine whether the agent should attempt to eat when the platform is at their floor
+# Custom Parameters
+* `selfishness int` - How selfish the agent currently is. Takes values 0 to 3 inclusive, with 3 being the most selfish and 0 the most selfless.
+* `lastMeal food.FoodType` - The amount of food that was taken the last time the agent tried to take food. 0 represents no food was taken despite the agent attempting to eat. This is not updated during ticks when `attemptToEat` is `false`.
+* `daysSinceLastMeal int` - the number of days since the agent took food. This is set to 0 as soon as the agent successfully takes food and is incremented when the platform passes the agent's floor.
+* `currentAim int` - represents what the agent currently wants to do. Takes values 0 to 2:
+   * `0` - willing to lose health
+   * `1` - aiming to maintain health
+   * `2` - aiming to gain health
+* `satisfaction int` - represents how content the agent currently is with its situation. Updated when the agent tries to eat and is influenced by low or high health, and failing to take food.
+* `daysAlive int` - is incremented whenever the platform passes the agent's floor
+* `attemptToEat bool` - used to track the first tick when the platform is at the agent's floor, so the agent only tries to take food once whilst the platform is at its floor.
+
 
 # Custom Agent Strategy
 * Each tick, the value of selfishness is updated
