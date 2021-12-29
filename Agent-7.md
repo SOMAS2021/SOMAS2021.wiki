@@ -16,24 +16,24 @@ Parameters used to inform the agent's decision making:
 Each agent is initialised with a score between 0 to 100 for the Big 5 Personality traits.
 
 * `openness int` 
-   > high -> doesn't get affected by new floors, looks forward to a new day
-   > low -> does get affected by new floors 
+  - high -> doesn't get affected by new floors, looks forward to a new day
+  - low -> does get affected by new floors 
 
 * `conscientiousness int` 
-   > high-> doesn't get affected by new floors, looks forward to a new day
-   > low-> does get affected by new floors
+   > high-> plans ahead, attentive and takes into account messgages
+   > low-> plans ahead, attentive and takes into account messgages
 
 * `extraversion int` 
    > high-> doesn't get affected by new floors, looks forward to a new day
    > low-> does get affected by new floors
 
 * `agreeableness int` 
-> high-> doesn't get affected by new floors, looks forward to a new day
-> low-> does get affected by new floors
+  > high-> doesn't get affected by new floors, looks forward to a new day
+  > low-> does get affected by new floors
 
 * `neuroticism int` 
-> high-> doesn't get affected by new floors, looks forward to a new day
-> low-> does get affected by new floors
+  > high-> doesn't get affected by new floors, looks forward to a new day
+  > low-> does get affected by new floors
 
 	
 
