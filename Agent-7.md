@@ -15,15 +15,15 @@ Parameters used to inform the agent's decision making:
 ###Agent Personality Traits: 
 Each agent is initialised with a score for the Big 5 Personality traits.
 * `openness int` -
-* `openness int`
-* `openness int`
-* `openness int`
+* `conscientiousness int`
+* `extraversion int`
+* `agreeableness int`
 
-	conscientiousness int
+	
 
-	extraversion int
+	
 
-	agreeableness int
+	
 
 	neuroticism int
 
