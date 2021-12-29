@@ -30,7 +30,7 @@ Visitor-pattern was used as opposed to a master switch-case statement for readab
 
 ### API
 For a custom agent to react to a received message it must call `message.Visit(agent)` like below (snippet from `team1/agent1.go`'s `Run()`:
-```
+```go
 receivedMsg := a.Base.ReceiveMessage()
 if receivedMsg != nil {
 	receivedMsg.Visit(a)
