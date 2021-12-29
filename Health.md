@@ -21,6 +21,10 @@ type HealthInfo struct {
 	HPCritical int
 	// Number of days an agent can stay critical before dying
 	MaxDayCritical int
+        // HP loss when currentHP = weakLevel
+	HPLossBase int
+	// HP loss slope w.r.t currentHP - weakLevel
+	HPLossSlope float64
 }
 ```
 These parameters are initialized when starting the simulation in `main.go`. Further details on the exact meaning and use of the `HealthInfo` variables are given in the next sections.
@@ -63,7 +67,7 @@ The HP of these agents is therefore in the range
 ### General Case
 At the end of each day, the HP value of the agents will be reduced by the cost of living. This cost of living is larger for an agent with larger HP value than for an agent with lower HP value. The exact relation between HP value, cost of living and HP value at the end of the day is given by the following linear relation:
 
-> <img src="https://render.githubusercontent.com/render/math?math=\text{newHP} = \text{currentHP}-\left[10 %2B (\text{currentHP-WeakLevel})\cdot 0.25\right]">
+> <img src="https://render.githubusercontent.com/render/math?math=\text{newHP} = \text{currentHP}-\left[\text{HPLossBase} %2B (\text{currentHP-WeakLevel})\cdot \text{HPLossSlope}\right]">
 
 To ensure that the HP value at the end of day is bounded by `MaxHP`, we slightly modify the above expression to compute:
 > <img src="https://render.githubusercontent.com/render/math?math=\text{newHP} =\max\left\{\text{MaxHP}, \text{currentHP}-\left[10 %2B (\text{currentHP-WeakLevel})\cdot 0.25\right]\right\}">
