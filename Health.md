@@ -69,6 +69,8 @@ At the end of each day, the HP value of the agents will be reduced by the cost o
 
 > <img src="https://render.githubusercontent.com/render/math?math=\text{newHP} = \text{currentHP}-\left[\text{HPLossBase} %2B (\text{currentHP-WeakLevel})\cdot \text{HPLossSlope}\right]">
 
+where `HPLossBase` and `HPLossSlope` are initialized at the beginning of the simulation.
+
 To ensure that the HP value at the end of day is bounded by `MaxHP`, we slightly modify the above expression to compute:
 > <img src="https://render.githubusercontent.com/render/math?math=\text{newHP} =\max\left\{\text{MaxHP}, \text{currentHP}-\left[\text{HPLossBase} %2B (\text{currentHP-WeakLevel})\cdot \text{HPLossSlope}\right]\right\}">
 
