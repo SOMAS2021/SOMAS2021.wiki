@@ -16,24 +16,24 @@ Parameters used to inform the agent's decision making:
 Each agent is initialised with a score between 0 to 100 for the Big 5 Personality traits.
 
 * `openness int` 
-  - High -> Does not get negatively affected by reshuffles, looks forward to a new day.
-  - Low -> Gets negatively affected by reshuffles. 
+  - `High` -> Does not get negatively affected by reshuffles, looks forward to a new day.
+  - `Low` -> Gets negatively affected by reshuffles. 
 
 * `conscientiousness int` 
-  - High -> plans ahead, attentive and takes into account messages
-  - Low -> no planning, fails to complete assigned tasks
+  - `High` -> plans ahead, attentive and takes into account messages
+  - `Low` -> no planning, fails to complete assigned tasks
 
 * `extraversion int` 
-   - High -> very likely to communicate, will share a lot of information
-   - Low -> does not like to communicate
+   - `High` -> very likely to communicate, will share a lot of information
+   - `Low` -> does not like to communicate
 
 * `agreeableness int` 
-   - High -> caring so more likely to go hungry for the betterment of others, trustworthy
-   - Low -> greedy, manipulative
+   - `High` -> caring so more likely to go hungry for the betterment of others, trustworthy
+   - `Low` -> greedy, manipulative
 
 * `neuroticism int` 
-   - High -> dramatic mood swings, struggles to recover after weak state
-   - Low -> stable, relaxed and resilient 
+   - `High` -> dramatic mood swings, struggles to recover after weak state
+   - `Low` -> stable, relaxed and resilient 
 
 	
 
