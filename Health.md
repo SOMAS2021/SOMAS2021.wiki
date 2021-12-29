@@ -70,7 +70,7 @@ At the end of each day, the HP value of the agents will be reduced by the cost o
 > <img src="https://render.githubusercontent.com/render/math?math=\text{newHP} = \text{currentHP}-\left[\text{HPLossBase} %2B (\text{currentHP-WeakLevel})\cdot \text{HPLossSlope}\right]">
 
 To ensure that the HP value at the end of day is bounded by `MaxHP`, we slightly modify the above expression to compute:
-> <img src="https://render.githubusercontent.com/render/math?math=\text{newHP} =\max\left\{\text{MaxHP}, \text{currentHP}-\left[10 %2B (\text{currentHP-WeakLevel})\cdot 0.25\right]\right\}">
+> <img src="https://render.githubusercontent.com/render/math?math=\text{newHP} =\max\left\{\text{MaxHP}, \text{currentHP}-\left[\text{HPLossBase} %2B (\text{currentHP-WeakLevel})\cdot \text{HPLossSlope}\right]\right\}">
 
 ### Special Case: Critical State
 Again, the agents in the critical states are treated differently. If, by the end of the day, they achieved to gain `HPReqCToW` HP, meaning if their HP after eating is
