@@ -12,11 +12,11 @@ These parameters used to track information:
 ## Strategic Parameters
 Parameters used to inform the agent's decision making:
 
-###Agent Personality Traits: 
+### Agent Personality Traits: 
 Each agent is initialised with a score between 0 to 100 for the Big 5 Personality traits.
 * `openness int` 
- * high-> doesn't get affected by new floors, looks forward to a new day
- *low-> does get affected by new floors 
+ * * high-> doesn't get affected by new floors, looks forward to a new day
+ * * low-> does get affected by new floors 
 
 * `conscientiousness int` - 
 * `extraversion int` -
