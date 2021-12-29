@@ -13,19 +13,18 @@ These parameters used to track information:
 Parameters used to inform the agent's decision making:
 
 ###Agent Personality Traits: 
-Each agent is initialised with a score for the Big 5 Personality traits.
-* `openness int` -
-* `conscientiousness int`
-* `extraversion int`
-* `agreeableness int`
+Each agent is initialised with a score between 0 to 100 for the Big 5 Personality traits.
+* `openness int` 
+**high-> doesn't get affected by new floors, looks forward to a new day
+**low-> does get affected by new floors 
 
+* `conscientiousness int` - 
+* `extraversion int` -
+* `agreeableness int` -
+* `neuroticism int` -
 	
 
 	
-
-	
-
-	neuroticism int
 
 * `selfishness int` - How selfish the agent currently is. Takes values 0 to 3 inclusive, with 3 being the most selfish and 0 the most selfless.
 * `currentAim int` - represents what the agent currently wants to do. Takes values 0 to 2:
