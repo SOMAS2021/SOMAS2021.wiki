@@ -10,6 +10,23 @@
 * `daysAlive int` - is incremented whenever the platform passes the agent's floor
 * `attemptToEat bool` - used to track the first tick when the platform is at the agent's floor, so the agent only tries to take food once whilst the platform is at its floor.
 
+# Agent Instantiation
+```
+func New(baseAgent *infra.Base) (infra.Agent, error) {
+	return &CustomAgent5{
+		Base:              baseAgent,
+		selfishness:       3,
+		lastMeal:          0,
+		daysSinceLastMeal: 0,
+		currentAim:        0,
+		satisfaction:      0,
+		daysAlive:         0,
+		attemptToEat:      true,
+		// TODO: Requires message passing
+		// memory:            map[string]Memory{}, // Memory of other agents, key is agent id
+	}, nil
+}
+```
 
 # Custom Agent Strategy
 * Each tick, the value of selfishness is updated
