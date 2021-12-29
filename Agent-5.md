@@ -37,8 +37,8 @@ func New(baseAgent *infra.Base) (infra.Agent, error) {
 # Custom Agent Strategy
 * At each tick:
    1. the value of selfishness is updated:
-      * if the agent is fully satisfied, they reduce their selfishness
-      * if agent is not satisfied or has not eaten in 2 or more days they increase their selfishness
+      * if the agent is fully satisfied, it reduces its selfishness
+      * if agent is not satisfied or has not eaten in 2 or more days, it increases its selfishness
 
    2. the current aim of the agent is updated:
       * if the agent is fully selfish, aim to increase health
