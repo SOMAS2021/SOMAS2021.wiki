@@ -39,8 +39,7 @@ Each agent is initialised with a score between 0 to 100 for the Big 5 Personalit
 ### Agent Moods:
 The personality makeup of an agent determines their default behaviour and mood. At the moment we are working with two conflicting moods of greediness and kindness. These are also altered by various environmental factors and determine how much food the agent attempts to take.
 
-* `Greediness int` - An indication of how greedy the agent is feeling. Ranges from 0 to 100 and initialised to 
-`100 - agreeableness`.
+* `Greediness int` - An indication of how greedy the agent is feeling. Ranges from 0 to 100 and initialised to `100 - agreeableness`.
 * `Kindness int` -  An indication of how altruistic the agent is feeling. Ranges from 0 to 100 and initialised to `agreeableness`.
 
 
