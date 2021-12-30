@@ -41,7 +41,7 @@ The personality makeup of an agent determines their default behaviour and mood. 
 
 * `Greediness int` - An indication of how greedy the agent is feeling. Ranges from 0 to 100 and initialised to 
 ¬`100 - agreeableness`.
-* `Kindness int` -  An indication of how altruistic the agent is feeling. Ranges from 0 to 100 and initialised to agreeableness`.
+* `Kindness int` -  An indication of how altruistic the agent is feeling. Ranges from 0 to 100 and initialised to `agreeableness`.
 
 
 # Agent Instantiation
