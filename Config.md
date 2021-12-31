@@ -26,6 +26,7 @@ The available parameters that relate to the health model are: `AgentHP`, `maxHP`
 * `TicksPerFloor` - The number of time ticks required for the platform to travel one floor
 * `SimDays` - The number of days required to simulate
 * `ReshuffleDays` - The interval in days between each reshuffle
+* `SimTimeoutSeconds` - Timeout time in seconds
 
 ### Logging
 * `LogFileName` - Name of the log file. If empty or not initialised, then it will automatically generate the file name using current time
