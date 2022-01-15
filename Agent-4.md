@@ -3,7 +3,7 @@
 # Agent Parameters
 |Name|Type|Description|
 |------|------|------|
-|`foodToEat`| `map[string][]int' | The amount of food to eat for various health levels  |
+|`foodToEat`| `map[string][]int` | The amount of food to eat for various health levels  |
 |`waitProbability`| map[string][]int| Probability the agent will wait to eat on any given day |  
 |`ageLastEaten` | int | The age at which the agent last ate  
 |`craving` | int | The amount of craving the agent has for food which effects the amount of food it is likely to eat | 
