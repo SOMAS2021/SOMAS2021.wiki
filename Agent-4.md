@@ -1,28 +1,31 @@
 # Agent Parameters
 
-`foodToEat map[string][]int` - The amount of food to eat for various health levels  
-`waitProbability map[string][]int` - Probability the agent will wait to eat on any given day  
-`ageLastEaten int` - The age at which the agent last ate  
-`craving int` - The amount of craving the agent has for food which effects the amount of food it is likely to eat  
-`previousFloor int`
-`intendedFoodToTake food.FoodType` - Amount of food the agent intends to take  
-`agentResponseMemory map[uuid.UUID][]int` - Maps agentID to hp and their intended food to take  
-`globalTrust float64` - The overall trust the agent has in other agents in the tower  
-`trustCoefficients []float64` - The amount trust score changes by for certain actions  
-`lastFoodTaken food.FoodType` - Food taken on the previous day  
-`msgToSendBuffer []messages.Message` - Buffer of messages the agent wants to send  
-`sentMessages []messages.Message` - List of all sent messages  
-`responseMessages []messages.Message` - Buffer of all response messages recieved  
-`requestLeaveFoodMessages []messages.Message` - Buffer of requests to leave food recieved  
-`otherMessageBuffer []messages.Message` - Buffer of all other messages recieved  
-`lastPlatFood food.FoodType` - Last seen amount of food on the platform  
-`lastTimeFoodSeen int` - Number of days passed since seeing the desired amount of food on the platform  
-`receivedMessagesCount int` - Count of the total messages recieved  
-`messageCounter int` - Total number of messages we send in a day  
-`globalTrustLimits []int` - Limit to check what personality to choose  
-`lastAge int` - Age of the agent on the previous day  
-`healthStatus int` - Current health status of the agent  
-`currentPersonality string ` - Current personality of the agent (selfless, neutral, selfish)  
+# Agent Parameters
+|Name|Type|Description|
+|------|------|------|
+|`foodToEat`| `map[string][]int`| The amount of food to eat for various health levels  |
+|`waitProbability`| `map[string][]int`| Probability the agent will wait to eat on any given day |  
+|`ageLastEaten` | `int` | The age at which the agent last ate  
+|`craving` | `int` | The amount of craving the agent has for food which effects the amount of food it is likely to eat | 
+|`previousFloor`| `int` | The previous floor the agent was on |
+|`intendedFoodToTake`| food.FoodType` | Amount of food the agent intends to take  |
+|`agentResponseMemory`| map[uuid.UUID][]int` | Maps agentID to hp and their intended food to take  |
+|`globalTrust` | float64 | The overall trust the agent has in other agents in the tower  |
+|`trustCoefficients`| []float64 | The amount trust score changes by for certain actions  |
+|`lastFoodTaken`| food.FoodType | Food taken on the previous day  |
+|`msgToSendBuffer`| []messages.Message | Buffer of messages the agent wants to send  |
+|`sentMessages`| []messages.Message | List of all sent messages  |
+|`responseMessages`| []messages.Message| Buffer of all response messages recieved  |
+|`requestLeaveFoodMessages`| []messages.Message | Buffer of requests to leave food recieved  |
+|`otherMessageBuffer`| []messages.Message  | Buffer of all other messages recieved  |
+|`lastPlatFood`| food.FoodType |Last seen amount of food on the platform  |
+|`lastTimeFoodSeen`|int  |Number of days passed since seeing the desired amount of food on the platform  |
+|`receivedMessagesCount`| int  |Count of the total messages recieved  |
+|`messageCounter`| int  |Total number of messages we send in a day  |
+|`globalTrustLimits`| []int  |Limit to check what personality to choose  |
+|`lastAge`| int |Age of the agent on the previous day | 
+|`healthStatus` |int|Current health status of the agent  |
+|`currentPersonality`| string|Current personality of the agent (selfless, neutral, selfish)  |
 
 # Agent Personalities
 Using the trust score parameter, we can decide on how the agent should be acting in it's current environment. This influences how much the agent should eat and at what probability it should eat on a given day.
