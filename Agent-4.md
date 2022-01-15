@@ -110,6 +110,7 @@ After this, the agent checks whether it has received any messages, in addition t
 
 If the platform is on the floor of the agent, it calculates its `intendedFoodToEat` and then makes sure that it is abiding by treaties. After all updates, the agent will determine how much food it desires based on its `currentPersonality` and `healthstatus`. The health status determines the `waitProbability` which is a  probability of whether or not to eat. The agent then takes a food according to this amount. The agent then sets its `ageLastEaten` if the agent has eaten. The agent updates its overall cravings dependent on the amount of food it has eaten and whether it has been satisfied by the amount it has eaten. If the food actually eaten is equal to the intended food eaten, the cravings are set to 0, otherwise it is updated to a percentage of the current cravings as the agent is not fully satisfied.
 
+<details>
 ```go
 func (a *CustomAgentEvo) Run() {
 
@@ -193,5 +194,5 @@ func (a *CustomAgentEvo) Run() {
 	a.Log("team4EvoAgent reporting status:", infra.Fields{"floor": a.Floor(), "hp": a.HP(), "FoodToEat": a.params.intendedFoodToTake, "WaitProbability": a.params.waitProbability, "foodEaten": foodEaten})
 }
 ```
-
+</details>
 
